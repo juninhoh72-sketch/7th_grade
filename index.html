@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglês • 7º ano</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#081023;--panel:#0f172a;--panel2:#1e293b;--text:#f8fafc;--muted:#94a3b8;--line:#334155}
+html,body{max-width:100%;overflow-x:hidden}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(700px 420px at 12% 0%,rgba(13,148,136,.35),transparent 60%),radial-gradient(700px 500px at 95% 90%,rgba(147,51,234,.32),transparent 60%),var(--bg);color:var(--text);min-height:100dvh}
+.wrap{width:100%;max-width:880px;margin:0 auto;padding:18px 16px 48px}
+.topbar{width:100%;max-width:100%;position:sticky;top:12px;z-index:10;display:flex;gap:10px;align-items:center;background:rgba(15,23,42,.92);border:1px solid var(--line);border-radius:22px;padding:10px;backdrop-filter:blur(8px)}
+.home{flex:0 0 auto;width:52px;height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;font-size:1.45rem;cursor:pointer}
+.search{flex:1 1 auto;min-width:0;max-width:100%;overflow:hidden;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 14px;height:52px}
+.search input{flex:1 1 auto;width:100%;border:0;outline:0;font-size:16px;min-width:0;color:#0f172a;background:transparent}
+.kicker{margin:34px 4px 6px;color:#2dd4bf;font-weight:800;letter-spacing:.08em}
+h1{margin:0 4px 24px;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05}
+.bimestres{display:grid;gap:16px}
+@media(min-width:700px){.bimestres{grid-template-columns:1fr 1fr}}
+.bim{border:0;text-align:left;color:#fff;border-radius:28px;padding:24px;cursor:pointer;display:flex;align-items:center;gap:18px;min-height:112px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.bim .num{flex:0 0 auto;width:78px;height:78px;border-radius:22px;background:#fff;display:grid;place-items:center;font-size:2rem;font-weight:900}
+.bim h2{margin:0;font-size:1.7rem;letter-spacing:.03em}
+.bim p{margin:6px 0 0;opacity:.92}
+.bim .chev{margin-left:auto;font-size:2.4rem}
+.b1{background:linear-gradient(135deg,#0d9488,#2dd4bf)} .b1 .num{color:#0d9488}
+.b2{background:linear-gradient(135deg,#2563eb,#38bdf8)} .b2 .num{color:#2563eb}
+.b3{background:linear-gradient(135deg,#d97706,#fbbf24)} .b3 .num{color:#d97706}
+.b4{background:linear-gradient(135deg,#9333ea,#ec4899)} .b4 .num{color:#9333ea}
+.chip{display:inline-block;border-radius:999px;padding:8px 16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0d9488,#14b8a6)}
+.aula{background:rgba(15,23,42,.94);border:1px solid var(--line);border-radius:26px;padding:20px;margin:18px 0;box-shadow:0 16px 36px rgba(0,0,0,.24)}
+.aula .tag{display:inline-block;border-radius:999px;padding:6px 14px;font-weight:800;color:#fff;background:#0d9488}
+.aula h2{margin:12px 0 14px;font-size:1.65rem}
+.item{display:flex;align-items:center;gap:12px;text-decoration:none;color:#e2e8f0;background:var(--panel2);border-radius:16px;padding:14px 16px;margin:8px 0;font-size:1.05rem}
+.item:hover{background:#273449}
+.item .dot{width:11px;height:11px;border-radius:50%;background:#2dd4bf;flex:0 0 auto}
+.item .tipo{margin-left:auto;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.item .chev{color:var(--muted);font-size:1.3rem}
+.vazio{color:var(--muted);background:rgba(15,23,42,.8);border:1px dashed var(--line);border-radius:22px;padding:26px;text-align:center;font-size:1.05rem}
+.resultado-meta{color:var(--muted);margin:4px 4px 14px}
+.search input::placeholder{font-size:clamp(.72rem,3.2vw,.85rem);opacity:.75}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <button class="home" id="homeBtn" aria-label="Voltar ao início" title="Início">⌂</button>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off"></label>
+  </header>
+  <main id="app"></main>
+</div>
+<script>
+/* ============================================================
+   CATÁLOGO DO SITE
+   Para acrescentar uma revisão ou atividade:
+   1) coloque o HTML na pasta "atividades/"
+   2) acrescente um item nesta lista
+   A navegação e a pesquisa usam esta lista automaticamente.
+   ============================================================ */
+const CATALOGO = [
+  {serie:"7º ano", bimestre:1, aula:1, tituloAula:"Free time activities", titulo:"Revisão guiada", tipo:"Revisar", arquivo:"atividades/7ano-1bim-aula01-revisao-guiada.html", palavras:"like dislike ing with lazer atividades tempo livre"},
+  {serie:"7º ano", bimestre:1, aula:1, tituloAula:"Free time activities", titulo:"Free time activities", tipo:"Atividade", arquivo:"atividades/7ano-1bim-aula01-01-free-time-activities.html", palavras:"vocabulário walk the dog hang out watch tv cook exercise travel read explore listen play"},
+  {serie:"7º ano", bimestre:1, aula:1, tituloAula:"Free time activities", titulo:"Like or dislike?", tipo:"Atividade", arquivo:"atividades/7ano-1bim-aula01-02-like-or-dislike.html", palavras:"like dislike ing gostar não gostar"},
+  {serie:"7º ano", bimestre:1, aula:1, tituloAula:"Free time activities", titulo:"Monte a frase", tipo:"Atividade", arquivo:"atividades/7ano-1bim-aula01-03-monte-a-frase.html", palavras:"like dislike ing with montar frase ordenar"},
+  {serie:"7º ano", bimestre:1, aula:1, tituloAula:"Free time activities", titulo:"Ouça e toque", tipo:"Atividade", arquivo:"atividades/7ano-1bim-aula01-04-ouca-e-toque.html", palavras:"ouvir escuta like dislike ing with áudio"}
+];
+
+const app=document.getElementById('app');
+const search=document.getElementById('search');
+const cores=['','b1','b2','b3','b4'];
+let bimestreAtual=null;
+
+function normalizar(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function escapar(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function telaInicio(){
+  bimestreAtual=null;
+  search.placeholder='Pesquisar nos 4 bimestres';
+  const botoes=[1,2,3,4].map(n=>`<button class="bim ${cores[n]}" data-bim="${n}"><span class="num">${n}º</span><span><h2>BIMESTRE</h2></span><span class="chev">›</span></button>`).join('');
+  app.innerHTML=`<p class="kicker">INGLÊS • 7º ANO</p><h1>Escolha o bimestre</h1><section class="bimestres">${botoes}</section>`;
+  app.querySelectorAll('[data-bim]').forEach(b=>b.onclick=()=>{location.hash=`7ano-${b.dataset.bim}-bimestre`});
+}
+
+function itemHTML(i){
+  return `<a class="item" href="${i.arquivo}"><span class="dot"></span><span>${escapar(i.titulo)}</span><span class="tipo">${escapar(i.tipo)}</span><span class="chev">›</span></a>`;
+}
+
+function telaBimestre(n){
+  bimestreAtual=n;
+  search.placeholder='Pesquisar neste bimestre';
+  const itens=CATALOGO.filter(i=>i.bimestre===n);
+  let conteudo='';
+  if(!itens.length){
+    conteudo='<div class="vazio">Ainda não há conteúdos neste bimestre.</div>';
+  }else{
+    const aulas=[...new Set(itens.map(i=>i.aula))].sort((a,b)=>a-b);
+    conteudo=aulas.map(a=>{
+      const daAula=itens.filter(i=>i.aula===a);
+      return `<section class="aula"><span class="tag">AULA ${a}</span><h2>${escapar(daAula[0].tituloAula)}</h2>${daAula.map(itemHTML).join('')}</section>`;
+    }).join('');
+  }
+  app.innerHTML=`<p style="margin:34px 4px 0"><span class="chip">${n}º BIMESTRE</span></p><h1 style="margin-top:14px">Aulas e conteúdos</h1>${conteudo}`;
+}
+
+function telaBusca(termo){
+  const t=normalizar(termo).trim();
+  const base=bimestreAtual?CATALOGO.filter(i=>i.bimestre===bimestreAtual):CATALOGO;
+  const achados=base.filter(i=>normalizar(`${i.serie} ${i.bimestre}º bimestre aula ${i.aula} ${i.tituloAula} ${i.titulo} ${i.tipo} ${i.palavras}`).includes(t));
+  const escopo=bimestreAtual?`no ${bimestreAtual}º bimestre`:'nos 4 bimestres';
+  app.innerHTML=`<p class="kicker">PESQUISA ${escopo.toUpperCase()}</p><h1>“${escapar(termo)}”</h1>
+    <p class="resultado-meta">${achados.length} ${achados.length===1?'resultado':'resultados'}</p>
+    ${achados.length?achados.map(i=>`<section class="aula"><span class="tag">${i.bimestre}º BIMESTRE • AULA ${i.aula}</span><h2>${escapar(i.tituloAula)}</h2>${itemHTML(i)}</section>`).join(''):'<div class="vazio">Nenhum conteúdo encontrado. Tente outra palavra.</div>'}`;
+}
+
+function rota(){
+  search.value='';
+  const m=location.hash.match(/7ano-([1-4])-bimestre/);
+  if(m)telaBimestre(Number(m[1]));else telaInicio();
+  window.scrollTo(0,0);
+}
+document.getElementById('homeBtn').onclick=()=>{location.hash='';rota()};
+search.addEventListener('input',()=>{
+  if(search.value.trim())telaBusca(search.value);
+  else if(bimestreAtual)telaBimestre(bimestreAtual);
+  else telaInicio();
+});
+window.addEventListener('hashchange',rota);
+rota();
+</script>
+</body>
+</html>
